@@ -1,167 +1,154 @@
-# FastAPI E-commerce API
+FastAPI E-Commerce Backend
 
-A robust and scalable E-commerce REST API built with FastAPI, PostgreSQL, and SQLAlchemy.
+A scalable and high-performance E-Commerce REST API built using FastAPI, PostgreSQL, and SQLAlchemy.
 
-## Features
+🚀 Key Features
 
-- 🔐 JWT Authentication
-- 👤 User Management
-- 🛍️ Product Management
-- 🛒 Shopping Cart Functionality
-- 📦 Category Management
-- 💳 Account Management
-- 🔄 Database Migrations with Alembic
-- 📝 Input Validation with Pydantic
-- 🔒 Password Hashing with BCrypt
-- 📧 Email Validation
+🔐 JWT-based Authentication & Authorization
 
-## Tech Stack
+👤 User Account & Profile Management
 
-- **FastAPI**: Modern, fast web framework for building APIs with Python
-- **PostgreSQL**: Advanced open-source relational database
-- **SQLAlchemy**: SQL toolkit and ORM for Python
-- **Alembic**: Database migration tool
-- **Pydantic**: Data validation using Python type annotations
-- **JWT**: JSON Web Token for secure authentication
-- **Uvicorn**: Lightning-fast ASGI server
-- **BCrypt**: Password hashing
-- **Python 3.11+**: Modern Python runtime
+🛍️ Product CRUD Operations
 
-## Prerequisites
+🏷️ Category Management
 
-- Python 3.11 or higher
-- PostgreSQL database
-- Virtual environment (recommended)
+🛒 Shopping Cart System
 
-## Installation
+💳 Account & Order Handling
 
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/HarshitWaldia/Ecommerce-Backend-Mark-2.git
-   cd Ecommerce-Backend-Mark-2
-   ```
+🔄 Alembic Migrations
 
-2. Create a virtual environment:
-   ```bash
-   python3 -m venv venv
-   ```
+✅ Request Validation with Pydantic
 
-3. Activate the virtual environment:
-   ```bash
-   # On Windows
-   venv\Scripts\activate
-   
-   # On macOS and Linux
-   source venv/bin/activate
-   ```
+🔒 Secure Password Hashing with BCrypt
 
-4. Install dependencies:
-   ```bash
-   pip install -r requirements.txt
-   ```
+✉️ Email format validation
 
-5. Create a `.env` file in the root directory with the following variables:
-   ```env
-   DATABASE_URL=postgresql://username:password@localhost:5432/dbname
-   SECRET_KEY=your_secret_key_here
-   ALGORITHM=HS256
-   ACCESS_TOKEN_EXPIRE_MINUTES=30
-   ```
+🧠 Tech Stack
+Component	Technology
+Framework	FastAPI
+Database	PostgreSQL
+ORM	SQLAlchemy
+Migrations	Alembic
+Validation	Pydantic
+Authentication	JWT
+Server	Uvicorn
+Password Security	BCrypt
+Python Version	Python 3.11+
+📦 Setup Instructions
+1️⃣ Clone Repository
+git clone https://github.com/aryantyagi0/ecommerce_fastapi.git myproject
+cd Ecommerce-Backend-Mark-2
 
-## Running the Application
+2️⃣ Create Virtual Environment
+python3 -m venv venv
 
-1. Run Alembic migrations:
-   ```bash
-   python migrate.py
-   ```
-   This will apply any pending database migrations.
 
-2. Start the FastAPI development server:
-   ```bash
-   python run.py
-   ```
-   The API will be accessible at `http://127.0.0.1:8000`
+Activate it:
 
-2. Access the interactive API documentation:
-   - Swagger UI: `http://localhost:8000/docs`
-   - ReDoc: `http://localhost:8000/redoc`
+Windows:
 
-## API Endpoints
+venv\Scripts\activate
 
-### Authentication
-- `POST /auth/login` - User login
-- `POST /auth/register` - User registration
 
-### Users
-- `GET /users/` - List all users
-- `GET /users/{user_id}` - Get user details
-- `PUT /users/{user_id}` - Update user
-- `DELETE /users/{user_id}` - Delete user
+macOS/Linux:
 
-### Products
-- `GET /products/` - List all products
-- `POST /products/` - Create new product
-- `GET /products/{product_id}` - Get product details
-- `PUT /products/{product_id}` - Update product
-- `DELETE /products/{product_id}` - Delete product
+source venv/bin/activate
 
-### Categories
-- `GET /categories/` - List all categories
-- `POST /categories/` - Create new category
-- `GET /categories/{category_id}` - Get category details
-- `PUT /categories/{category_id}` - Update category
-- `DELETE /categories/{category_id}` - Delete category
+3️⃣ Install Dependencies
+pip install -r requirements.txt
 
-### Shopping Cart
-- `GET /carts/` - Get user's cart
-- `POST /carts/add` - Add item to cart
-- `PUT /carts/{item_id}` - Update cart item
-- `DELETE /carts/{item_id}` - Remove item from cart
+4️⃣ Configure Environment Variables
 
-### Accounts
-- `GET /accounts/` - Get account details
-- `POST /accounts/` - Create account
-- `PUT /accounts/{account_id}` - Update account
-- `DELETE /accounts/{account_id}` - Delete account
+Create a .env file in the project root:
 
-## Project Structure
+DATABASE_URL=postgresql://username:password@localhost:5432/dbname
+SECRET_KEY=your_secret_key_here
+ALGORITHM=HS256
+ACCESS_TOKEN_EXPIRE_MINUTES=30
 
-```
-├── alembic/              # Database migrations
+5️⃣ Apply Migrations
+python migrate.py
+
+6️⃣ Start Server
+python run.py
+
+
+API available at: http://127.0.0.1:8089
+
+📚 API Documentation
+Tool	URL
+Swagger UI	/docs
+ReDoc	/redoc
+📂 Project Structure
+├── alembic/            # DB migrations
 ├── app/
-│   ├── core/            # Core functionality
-│   ├── db/             # Database configuration
-│   ├── models/         # SQLAlchemy models
-│   ├── routers/        # API routes
-│   ├── schemas/        # Pydantic models
-│   ├── services/       # Business logic
-│   └── utils/          # Utility functions
-├── requirements.txt     # Project dependencies
-├── main.py             # Application entry point
-└── README.md           # Project documentation
-```
+│   ├── core/          # config & security
+│   ├── db/            # database setup
+│   ├── models/        # SQLAlchemy models
+│   ├── routers/       # API routes
+│   ├── schemas/       # Pydantic schemas
+│   ├── services/      # Business logic
+│   └── utils/         # Helpers & utilities
+├── requirements.txt
+├── main.py
+└── README.md
 
-## Contributing
+✅ Available Endpoints
+🔐 Auth
 
-1. Fork the repository
-2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
+POST /auth/register
 
-## 👨‍💻 Author
+POST /auth/login
 
-**Harshit Waldia**
+👤 Users
 
-- GitHub: [@HarshitWaldia](https://github.com/HarshitWaldia)
-- LinkedIn: [Harshit Waldia](https://www.linkedin.com/in/harshit-waldia/)
+GET/PUT/DELETE /users/{id}
 
-## 🙏 Acknowledgments
+GET /users/
 
-- The amazing FastAPI team for providing such an excellent framework.
-- The SQLAlchemy and Alembic communities for their powerful database tools.
-- All contributors and users of this project – thank you for your support!
+🛍️ Products
 
-## Support
+CRUD /products/
 
-For support, please open an issue in the GitHub repository or contact the maintainers.
+🏷️ Categories
+
+CRUD /categories/
+
+🛒 Cart
+
+GET /carts/
+
+POST /carts/add
+
+PUT /carts/{item_id}
+
+DELETE /carts/{item_id}
+
+💳 Accounts
+
+GET/POST/PUT/DELETE /accounts/
+
+🤝 Contributing
+
+Fork the repo
+
+Create a branch
+
+Commit changes
+
+Submit a PR
+
+👨‍💻 Author
+
+Aryan Tyagi
+
+GitHub: https://github.com/aryantyagi0
+
+🙏 Thanks To
+
+The FastAPI team
+
+SQLAlchemy & Alembic community
+
+All contributors & users
